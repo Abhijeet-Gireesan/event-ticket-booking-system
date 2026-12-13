@@ -1,0 +1,20 @@
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import auth from './routes/auth.js';
+import events from './routes/events.js';
+import bookings from './routes/bookings.js';
+import eventBooking from './routes/event-booking.js';
+export const app=express();
+app.use(helmet());
+app.use(cors({origin:process.env.CLIENT_ORIGIN || 'http://localhost:5173'}));
+app.use(express.json({limit:'1mb'}));
+app.get('/api/health',(_req,res)=>res.json({status:'ok'}));
+app.use('/api/auth',auth);
+app.use('/api/events',events);
+app.use('/api/events',eventBooking);
+app.use('/api/bookings',bookings);
+app.use((err,_req,res,_next)=>{
+ const status=err.status || (err.name==='ZodError'?400:500);
+ res.status(status).json({error:status===500?'Internal server error':err.message, ...(err.name==='ZodError'?{details:err.issues.map(i=>({path:i.path,message:i.message}))}:{})});
+});

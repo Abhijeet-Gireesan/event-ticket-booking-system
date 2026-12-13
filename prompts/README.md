@@ -1,0 +1,3 @@
+# Required AI conversation exports
+
+The assessment requires complete, unedited AI chat history for every session used on this kata. Place the original exported ChatGPT/Gemini/Copilot session files in this directory (for example `.json`, `.jsonl`, `.md`, or `.txt`). Do not submit a summary as if it were a full export. The current working session's complete export must be added by the candidate before submission. Redact credentials, personal information and local file paths only as permitted by the assessment.
