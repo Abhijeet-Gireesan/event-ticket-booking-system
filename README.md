@@ -40,7 +40,7 @@ The app seeds a development-only administrator:
 - Email: `admin@example.com`
 - Password: `Admin123!`
 
-Change/remove this seed before deploying or sharing the app. Do not use this account in production. The admin user can use the API admin endpoints; the UI currently focuses on the attendee flow.
+Change/remove this seed before deploying or sharing the app. Do not use this account in production. Admin users can manage events and seats from the Admin dashboard.
 
 ## API overview
 
